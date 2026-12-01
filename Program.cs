@@ -14,14 +14,35 @@ namespace AdventOfCode
         static void Main(string[] args)
         {
 
-            Console.WriteLine("Reading File: ");
-            //string[] a = (string[])File.ReadAllLines("C:\\Users\\avetaash\\source\\repos\\AdventOfCode2024\\text.txt");
-            string[] a = (string[])File.ReadAllLines(Directory.GetCurrentDirectory() + "\\..\\..\\..\\text.txt");
-            Console.WriteLine("Total lines: " + a.Length);
-
-            Console.ReadKey();
+       
         }
 
 
-    }
+        static string[] ReadFile()
+        {
+             Console.WriteLine("Reading File: ");
+                //string[] a = (string[])File.ReadAllLines("C:\\Users\\avetaash\\source\\repos\\AdventOfCode2024\\text.txt");
+                string[] a = (string[])File.ReadAllLines(Directory.GetCurrentDirectory() + "\\..\\..\\..\\text.txt");
+                Console.WriteLine("Total lines: " + a.Length);
+
+                Console.ReadKey();
+            return a;
+        }
+
+        static int[] ReadFileInt()
+        {
+            string[] a = ReadFile();
+            return Array.ConvertAll(a, int.Parse);
+        }
+
+        static int[][] ReadFileTwoDimInt()
+        {
+            string[] a = ReadFile();
+            return  a.Select(line => line
+                    .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(int.Parse)
+                    .ToArray())
+                .ToArray();
+
+        }
 }
